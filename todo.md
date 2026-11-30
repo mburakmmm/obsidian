@@ -578,7 +578,7 @@ Her adaptör için bağımsız modül, minimal örnek, integration test, consume
 
 - [x] 2.2.108–2.2.127 kaynak değişiklikleri incelendi. Arşivli 2.2.126 kaynağı ve üç platformun SHA-256 özetleri CI/yayın araçlarına pinlendi. 2.1.0 tüketici hattı korunuyor.
 - [x] Async ve stderr engelleri 2.2.126 derleyicisinde yeniden doğrulandı. Kalan dosya API sınırları ve kanıtlar [NOX limitasyon raporuna](nox_limitations.md) işlendi.
-- [x] `OBSIDIAN_DUAL_ALIAS_PROBE=1 bash scripts/verify-package-import.sh` iki backend’de aynı JSONL çıktısı ve lock commit’i ile geçti. `v1.2.0` temiz registry kurulumu NOX 2.2.126 LLVM/QBE’de geçti.
+- [x] `OBSIDIAN_DUAL_ALIAS_PROBE=1 bash scripts/verify-package-import.sh` 2.2.107'de `DuplicateDefinition: protocol already defined: LogFilter` verdi. 2.2.126 LLVM/QBE'de filtre, JSONL çıktısı ve lock commit'i geçti. `v1.2.0` temiz registry kurulumu NOX 2.2.126 LLVM/QBE’de geçti.
 - [ ] NOX 2.1.0 ve 2.2.126 için uzak matrisi doğrula.
 
 ## 18. Her görev için zorunlu çalışma şablonu

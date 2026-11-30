@@ -4,7 +4,7 @@
 
 Kurulu ve arşivli son kararlı sürüm `2.2.126`. `2.2.127` kaynak etiketi de incelendi. İki etiketin thread, terminal ve dosya API belgeleri 2.2.107 ile aynı. Kurulu 2.2.126’da `try_send`, `try_recv`, `close`, süreli `join`, senkron `send` ve iki argümanlı terminal yazımı yeniden reddedildi. LLVM ve QBE’de thread alıcısı iptalde yine `0` döndürdü. [Sürüm](https://github.com/mburakmmm/nox-lang/releases/tag/v2.2.126) · [Kaynak farkı](https://github.com/mburakmmm/nox-lang/compare/v2.2.107...v2.2.127)
 
-Obsidian’ın bu aralıktan kullandığı doğrulanabilir iyileştirme, aynı paketin iki takma adı üzerinden paylaşılan tip kimliği. `OBSIDIAN_DUAL_ALIAS_PROBE=1 bash scripts/verify-package-import.sh` iki takma adla aynı `LogRecord` tipini ve JSONL çıktısını sınar. [Tüketici probu](tests/fixtures/consumer_dual_alias.nox)
+Obsidian’ın bu aralıktan kullandığı iyileştirme, aynı paketin iki takma adı üzerinden paylaşılan tip kimliği. `OBSIDIAN_DUAL_ALIAS_PROBE=1 bash scripts/verify-package-import.sh` iki takma adla aynı `LogFilter` protokolünü, `LogRecord` tipini ve JSONL çıktısını sınar. Resmî 2.2.107 arşivinde `DuplicateDefinition: protocol already defined: LogFilter` alındı. 2.2.126 ile aynı prob LLVM ve QBE’de geçti. [Tüketici probu](tests/fixtures/consumer_dual_alias.nox)
 
 ## 28 Kasım 2026 referans denetimi
 

@@ -1,11 +1,16 @@
 import obsidian.fields
 import obsidian_alt.format_json
 from obsidian.fields import LogField
+from obsidian.filter import LogFilter
 from obsidian.level import INFO
 from obsidian.record import LogRecord
+from obsidian_alt.filter import ExactLoggerNameFilter
 
 event_fields: list[LogField] = [LogField("ok", obsidian.fields.bool_value(True))]
 context_fields: list[LogField] = []
 entry: LogRecord = LogRecord(0, INFO, "consumer", "package import", event_fields, context_fields)
+consumer_filter: LogFilter = ExactLoggerNameFilter("consumer")
+if not consumer_filter.allows(entry):
+    raise ValueError("consumer logger must match the filter")
 
 print(obsidian_alt.format_json.format_record(entry).removesuffix("\n"))

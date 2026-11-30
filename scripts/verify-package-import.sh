@@ -17,6 +17,7 @@ cp \
   "$project_root/field_keys.nox" \
   "$project_root/field_set.nox" \
   "$project_root/fields.nox" \
+  "$project_root/filter.nox" \
   "$project_root/format_common.nox" \
   "$project_root/format_json.nox" \
   "$project_root/level.nox" \
