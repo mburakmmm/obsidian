@@ -579,7 +579,9 @@ Her adaptör için bağımsız modül, minimal örnek, integration test, consume
 - [x] 2.2.108–2.2.127 kaynak değişiklikleri incelendi. Arşivli 2.2.126 kaynağı ve üç platformun SHA-256 özetleri CI/yayın araçlarına pinlendi. 2.1.0 tüketici hattı korunuyor.
 - [x] Async ve stderr engelleri 2.2.126 derleyicisinde yeniden doğrulandı. Kalan dosya API sınırları ve kanıtlar [NOX limitasyon raporuna](nox_limitations.md) işlendi.
 - [x] `OBSIDIAN_DUAL_ALIAS_PROBE=1 bash scripts/verify-package-import.sh` 2.2.107'de `DuplicateDefinition: protocol already defined: LogFilter` verdi. 2.2.126 LLVM/QBE'de filtre, JSONL çıktısı ve lock commit'i geçti. `v1.2.0` temiz registry kurulumu NOX 2.2.126 LLVM/QBE’de geçti.
-- [ ] NOX 2.1.0 ve 2.2.126 için uzak matrisi doğrula.
+- [x] `bash scripts/run-package-suite.sh <llvm|qbe>` yerelde iki NOX sürümü ve iki backend için geçti. Her kombinasyonda 23 test dosyası, 486 assertion noktası, sekiz POSIX yazma kontrolü ve dokuz örnek doğrulandı. 2.1.0 QBE’nin ayrı worker probu codegen kısıtı nedeniyle atlandı.
+- [x] NOX 2.2.126 LLVM/QBE ile `bash scripts/run-ecosystem-suite.sh <llvm|qbe>`, format, terminal, SBOM, benchmark ve tam dosya stres kontrolleri geçti. Temiz `95cb9f0` checkout’unda her backend’de 120.000 append ve 120.000 rotation kaydı işlendi.
+- [x] `95cb9f0` için [GitHub CI](https://github.com/mburakmmm/obsidian/actions/runs/46459829995) altı işi geçti. Linux x64, Linux ARM64 ve macOS ARM64 üzerinde NOX 2.1.0 ve 2.2.126 doğrulandı. Çift takma ad probu 2.2.126 hattının üç platformunda geçti. Faz 19 kapandı.
 
 ## 18. Her görev için zorunlu çalışma şablonu
 
