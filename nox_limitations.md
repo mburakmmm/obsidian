@@ -1,5 +1,13 @@
 # Obsidian’da doğrulanan NOX limitasyonları
 
+## 30 Kasım 2026 güncellemesi
+
+Kurulu ve arşivli son kararlı sürüm `2.2.126`. `2.2.127` kaynak etiketi de incelendi. İki etiketin thread, terminal ve dosya API belgeleri 2.2.107 ile aynı. Kurulu 2.2.126’da `try_send`, `try_recv`, `close`, süreli `join`, senkron `send` ve iki argümanlı terminal yazımı yeniden reddedildi. LLVM ve QBE’de thread alıcısı iptalde yine `0` döndürdü. [Sürüm](https://github.com/mburakmmm/nox-lang/releases/tag/v2.2.126) · [Kaynak farkı](https://github.com/mburakmmm/nox-lang/compare/v2.2.107...v2.2.127)
+
+Obsidian’ın bu aralıktan kullandığı doğrulanabilir iyileştirme, aynı paketin iki takma adı üzerinden paylaşılan tip kimliği. `OBSIDIAN_DUAL_ALIAS_PROBE=1 bash scripts/verify-package-import.sh` iki takma adla aynı `LogRecord` tipini ve JSONL çıktısını sınar. [Tüketici probu](tests/fixtures/consumer_dual_alias.nox)
+
+## 28 Kasım 2026 referans denetimi
+
 Son doğrulama 28 Kasım 2026. Yerel tekrarlar macOS ARM64’te resmi NOX arşivleriyle yapıldı. NOX 2.2.107 kaynak revizyonu `37e80cf9f0e273da4f612da0bb1f1c01c9473c6f`, NOX 2.1.0 revizyonu `fd107b922c67a804520dc30f849039d977542f6c`. Ana CI, Obsidian `c9a7afd` üzerinde Linux x64, Linux ARM64 ve macOS ARM64’te iki NOX sürümünü de çalıştırdı. Belgedeki tekil derleyici tanıları ayrıca yerelde alındı. [NOX 2.2.107 yayını](https://github.com/mburakmmm/nox-lang/releases/tag/v2.2.107) · [Obsidian CI](https://github.com/mburakmmm/obsidian/actions/runs/46147038812)
 
 Güncellik kontrolünde GitHub’ın son kararlı yayını, uzak `main` ve `v2.2.107` etiketi aynı kaynak revizyonunu gösterdi. Kurulu `noxc` dosyası SHA-256 doğrulamalı macOS arşivindeki derleyiciyle birebir eşleşti. Async ve terminal probları yeniden çalıştırıldı. Aşağıdaki kanal kapanışı ve süreli join sarmalayıcı kontrolleri bu denetimde eklendi.

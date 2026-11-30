@@ -84,7 +84,7 @@ case "$noxc_version" in
     expect_run_failure llvm "$capability_root/async_sync_send.nox" "codegen:"
     echo "async capability audit: decision=no-go llvm-overlap=$llvm_overlap qbe-scalar-transfer=pass"
     ;;
-  "noxc 2.2.38"|"noxc 2.2.70"|"noxc 2.2.107")
+  "noxc 2.2.38"|"noxc 2.2.70"|"noxc 2.2.107"|"noxc 2.2.126")
     expect_check_failure "$capability_root/async_sync_send.nox" "'send' suspends the task"
     expect_exact_run qbe "$capability_root/async_record_channel.nox" "7"
     expect_bounded_overlap_run qbe "$capability_root/async_worker_overlap.nox"
@@ -100,7 +100,7 @@ case "$noxc_version" in
     echo "async capability audit: decision=no-go llvm-overlap=$llvm_overlap qbe-overlap=$overlap_result both-class-transfer=pass"
     ;;
   *)
-    echo "async capability audit: select a supported audit compiler (2.1.0, 2.2.38, 2.2.70 or 2.2.107)" >&2
+    echo "async capability audit: select a supported audit compiler (2.1.0, 2.2.38, 2.2.70, 2.2.107 or 2.2.126)" >&2
     exit 2
     ;;
 esac

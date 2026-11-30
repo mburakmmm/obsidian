@@ -1,6 +1,16 @@
 # NOX compatibility baseline
 
-NOX 2.2.107 is pinned for development and release tooling. Core consumer CI also runs on 2.1.0. The documented synchronous API and JSON schema use their v1 contracts.
+NOX 2.2.126 is pinned for development and release tooling. Core consumer CI also runs on 2.1.0. The documented synchronous API and JSON schema use their v1 contracts.
+
+## NOX 2.2.126 audit
+
+The published tag resolves to `2dae3dc90efb98608c61061fe3f5c51f66638176`. CI and release tooling pin the published archive digests. At review time `v2.2.127` had a source tag and the packaged release query returned no release. [NOX 2.2.126 release](https://github.com/mburakmmm/nox-lang/releases/tag/v2.2.126) · [Source changes through 2.2.127](https://github.com/mburakmmm/nox-lang/compare/v2.2.107...v2.2.127)
+
+NOX 2.2.114 canonicalizes dependency identity across aliases and fixes async protocol spawn and optional narrowing cases. Obsidian's dual-alias consumer probe builds a `LogRecord` through `obsidian` and serializes it through `obsidian_alt`. The lock file and JSON output are verified on LLVM and QBE. Subsequent releases develop the self-hosted compiler, fix host ABI packaging and Windows issues, and improve control-flow narrowing. Obsidian uses the published default hosted toolchain; its library does not need Host ABI bindings or the experimental compiler modes.
+
+The thread, terminal and filesystem contracts used by Obsidian are unchanged in the reviewed source tags. The NOX 2.2.126 compiler still rejects the async queue lifecycle and stderr probes. See [current limitations](../nox_limitations.md).
+
+The installed compiler matched the official macOS ARM64 archive executable byte for byte. A clean `v1.2.0` registry install resolved `7d88b16775ecacfae93e73d8cdf408203776f88e` and passed on LLVM and QBE.
 
 ## NOX 2.2.107 audit
 

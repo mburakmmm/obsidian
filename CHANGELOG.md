@@ -6,6 +6,7 @@ All notable changes are recorded here. Versions follow Semantic Versioning, incl
 
 ### Verification and tooling
 
+- Pin the NOX 2.2.126 release archives in CI and SBOM generation. Verify that two dependency aliases for the same Obsidian revision share the record type on LLVM and QBE.
 - Pin NOX 2.2.107 for CI, release SBOM generation and benchmark provenance. Keep the NOX 2.1.0 consumer lane.
 - Recheck async cancellation and worker capabilities on NOX 2.2.107. Async dispatch remains disabled while non-blocking send and timed worker completion are unavailable.
 
