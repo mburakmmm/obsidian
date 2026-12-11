@@ -595,8 +595,9 @@ Her adaptör için bağımsız modül, minimal örnek, integration test, consume
 - [x] Temiz `f0acc39` checkout’unda, iki backend’in her birinde 120.000 append ve 120.000 rotation olayıyla tam dosya stresini çalıştır.
 - [x] NOX 2.9.0 araç zinciri entegrasyonunda Linux x64, Linux ARM64 ve macOS ARM64 üzerindeki altı CI işi geçti. [CI 48777262813](https://github.com/mburakmmm/obsidian/actions/runs/48777262813)
 - [x] 2.2.70 arşivini doğrulayıp mevcut stdout sink’inin LLVM ve QBE problarını yeniden çalıştır.
-- [ ] Stderr entegrasyon commit’i için aynı CI matrisini doğrula.
-- [ ] Async dispatcher’ı ancak [ADR-0011 kabul koşulları](docs/decisions/0011-async-dispatch-no-go.md#upstream-acceptance-criteria) karşılanınca yeniden değerlendir.
+- [x] Stderr entegrasyonu `a305c39` için altı CI işi geçti. Üç platformun 2.9.0 hattında stderr, Event/timeout, yerel paket yolu ve manifest kontrolleri LLVM/QBE kapsamıyla doğrulandı. [CI 48777980044](https://github.com/mburakmmm/obsidian/actions/runs/48777980044)
+
+Faz 20 kapandı. Async dispatcher [ADR-0011 kabul koşulları](docs/decisions/0011-async-dispatch-no-go.md#upstream-acceptance-criteria) karşılanınca yeniden değerlendirilecek.
 
 ## 18. Her görev için zorunlu çalışma şablonu
 

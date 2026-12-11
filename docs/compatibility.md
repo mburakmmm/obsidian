@@ -20,6 +20,8 @@ On macOS ARM64, the candidate passed 23 behavioral test files per backend, examp
 
 The stderr sink passed exact stdout/stderr capture, text and JSONL redaction, lifecycle and closed-descriptor probes on macOS ARM64 LLVM and QBE. Its minimum tested toolchain is 2.9.0. The same stdout terminal contract still passed on the archived NOX 2.2.70 compiler on both backends. The 2.9 terminal API also documents `is_tty(fd)`. Output remains uncolored.
 
+All six CI jobs passed for `a305c39` on macOS ARM64, Linux x64 and Linux ARM64 with NOX 2.1.0 and 2.9.0. Each job ran the LLVM and QBE core suites. The three 2.9.0 jobs also passed the candidate-specific stderr, worker Event, task timeout, path dependency and manifest checks. [CI 48777980044](https://github.com/mburakmmm/obsidian/actions/runs/48777980044)
+
 The capability audit still rejects atomic non-blocking thread sends, timed joins, `ThreadChannel.close()` and `try_recv()`. An interrupted thread receiver still returned scalar zero on both backends. The audit did not re-observe overlap in its standalone overlap fixture, while independent owned-worker dispatch passed on both backends. See the [current limitations](../nox_limitations.md) and [async ADR](decisions/0011-async-dispatch-no-go.md).
 
 ## NOX 2.2.126 audit
