@@ -65,3 +65,9 @@ See the [documented cancellation contract](https://github.com/mburakmmm/nox-lang
 ## NOX 2.2.107 follow-up
 
 The same audit passed on both hosted backends using the checksum-verified macOS ARM64 release. It observed class transfer and overlapping workers, typed cancellation for a parked `Channel.recv`, and a scalar zero from a cancelled `ThreadChannel[int].recv`. The compile-fail fixtures still rejected `try_send` and timed `join`. The no-go decision remains in force. [Tagged thread API](https://github.com/mburakmmm/nox-lang/blob/v2.2.107/docs/stdlib/thread.md).
+
+## NOX 2.9.0 follow-up
+
+The [2.9 capability probe](../../tests/capability/nox29_event_timeout.nox) verifies event timeout, cross-worker signalling, generation and task timeout with channel reuse on LLVM and QBE. An event supplies a wakeup signal. A worker can exit or fail without signalling, so ownership still requires observing `join()` before release. Task timeout applies to a `Task` and does not provide a deadline for a `ThreadHandle`.
+
+The no-go decision stays in effect. Non-blocking thread enqueue, channel shutdown and deadline-aware worker completion are still missing. Parked thread cancellation returned scalar zero on both backends, and the standalone audit observed no overlap on this Mac. The independent owned-worker dispatcher probe passed its overlap check on both backends. [Event API](https://github.com/mburakmmm/nox-lang/blob/v2.9.0/docs/stdlib/atomic.md) · [Thread API](https://github.com/mburakmmm/nox-lang/blob/v2.9.0/docs/stdlib/thread.md)

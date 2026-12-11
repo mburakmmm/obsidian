@@ -63,3 +63,19 @@ if [[ "${OBSIDIAN_DUAL_ALIAS_PROBE:-0}" == 1 ]]; then
   ' nox.lock >/dev/null
   printf 'package dual alias probe: LLVM=pass QBE=pass lock=pass\n'
 fi
+
+if [[ "${OBSIDIAN_PATH_PROBE:-0}" == 1 ]]; then
+  path_consumer="$probe_root/path-consumer"
+  mkdir "$path_consumer"
+  cd "$path_consumer"
+  cat > nox.json <<'JSON'
+{"name":"path-consumer","entry":"main.nox","requires":[{"alias":"obsidian","path":"../package"}]}
+JSON
+  cp "$project_root/tests/fixtures/consumer_main.nox" main.nox
+  for backend in llvm qbe; do
+    output="$(NOX_HOME="$probe_nox_home" "$noxc_bin" run --backend "$backend" main.nox)"
+    test "$output" = "$expected"
+  done
+  test ! -e nox.lock
+  printf 'package path probe: LLVM=pass QBE=pass lock=absent\n'
+fi

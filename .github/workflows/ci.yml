@@ -20,17 +20,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [v2.1.0, v2.2.126]
+        version: [v2.1.0, v2.9.0]
         platform:
           - os: macos-15
             asset: macos-arm64
-            candidate_sha256: 572dc367f2a21cbbd22ffc27ef23622e8cc0631ea7986f6db1a8b402cb78c846
+            candidate_sha256: 085091f4d981417bad89130e69a03d29809d2e06f4057ca46e277094fd4f61ad
           - os: ubuntu-latest
             asset: linux-x64
-            candidate_sha256: 5d30c3a1616d135e863caef1539f94288eea260e66846424cf98d5724faea3ec
+            candidate_sha256: 99c32fac9f885eb0fd067b384b108b73fb935c8d9a018d5e1191d5050bee693b
           - os: ubuntu-24.04-arm
             asset: linux-arm64
-            candidate_sha256: 734a47a207ca0b6699698b0edd63b4585b7180e18a94ae303dd2d263352073ae
+            candidate_sha256: a1c3f7c78d2cc388ea088dd1a3feca5373353261d77f29fbca08209ef908a135
     runs-on: ${{ matrix.platform.os }}
     timeout-minutes: 25
     steps:
@@ -63,7 +63,7 @@ jobs:
           done
           test "$downloaded" = true
           shasum -a 256 -c "${stage}.tar.gz.sha256"
-          if [[ "$NOX_VERSION" == v2.2.126 ]]; then
+          if [[ "$NOX_VERSION" == v2.9.0 ]]; then
             printf '%s  %s\n' "$CANDIDATE_SHA256" "$archive" | shasum -a 256 -c -
           fi
           tar xzf "${stage}.tar.gz"
@@ -78,7 +78,7 @@ jobs:
           test "$version_output" = "noxc ${NOX_VERSION#v}"
 
       - name: Verify project agent hooks
-        if: matrix.platform.asset == 'linux-x64' && matrix.version == 'v2.2.126'
+        if: matrix.platform.asset == 'linux-x64' && matrix.version == 'v2.9.0'
         shell: bash
         run: |
           set -euo pipefail
@@ -87,7 +87,7 @@ jobs:
           python3 scripts/hooks/build_graph.py
 
       - name: Format check
-        if: matrix.version == 'v2.2.126'
+        if: matrix.version == 'v2.9.0'
         shell: bash
         run: |
           set -euo pipefail
@@ -121,22 +121,54 @@ jobs:
         shell: bash
         run: bash scripts/run-async-capability-audit.sh
 
+      - name: Verify NOX 2.9 worker events, task timeout and trace method
+        if: matrix.version == 'v2.9.0'
+        shell: bash
+        env:
+          NOX_POOL_WORKERS: '4'
+        run: |
+          for backend in llvm qbe; do
+            noxc run --backend "$backend" tests/capability/nox29_event_timeout.nox
+          done
+
       - name: Check shared-spawn lint, paths, clock, list growth and terminal sink
-        if: matrix.version == 'v2.2.126'
+        if: matrix.version == 'v2.9.0'
         shell: bash
         run: |
           OBSIDIAN_NOX22_PROBES=1 bash scripts/run-package-suite.sh llvm
           OBSIDIAN_NOX22_PROBES=1 bash scripts/run-package-suite.sh qbe
 
       - name: Verify deterministic package SBOM
-        if: matrix.version == 'v2.2.126'
+        if: matrix.version == 'v2.9.0'
         shell: bash
         run: bash scripts/generate-release-sbom.sh > /dev/null
 
-      - name: Verify dependency alias import
+      - name: Verify registry metadata from the manifest
+        if: matrix.version == 'v2.9.0'
+        shell: bash
+        run: |
+          preview_status=0
+          noxc publish --dry-run --json > publish-preview.json || preview_status=$?
+          # A preview without a registry login can return 1 with valid metadata.
+          test "$preview_status" -le 1
+          jq -e --slurpfile manifest nox.json '
+            $manifest[0] as $pkg |
+            .name == $pkg.name and
+            .repository == $pkg.repository and
+            .version == $pkg.version and
+            .ref == ("v" + $pkg.version) and
+            .description == $pkg.description and
+            (.tags | sort) == ($pkg.tags | sort) and
+            .license == "MIT" and
+            .source == "nox"
+          ' publish-preview.json > /dev/null
+          rm publish-preview.json
+
+      - name: Verify dependency aliases and local path imports
         shell: bash
         env:
-          OBSIDIAN_DUAL_ALIAS_PROBE: ${{ matrix.version == 'v2.2.126' && '1' || '0' }}
+          OBSIDIAN_DUAL_ALIAS_PROBE: ${{ matrix.version == 'v2.9.0' && '1' || '0' }}
+          OBSIDIAN_PATH_PROBE: ${{ matrix.version == 'v2.9.0' && '1' || '0' }}
         run: bash scripts/verify-package-import.sh
 
       - name: Audit dependency direction
@@ -182,6 +214,7 @@ jobs:
               echo "- owned-worker dispatch probe: LLVM pass; QBE skipped (2.1.0 code generation rejects the fixture)"
             else
               echo "- owned-worker dispatch probe: LLVM/QBE pass"
+              echo "- NOX 2.9 Event/timeout/trace probe: 7 assertion sites per backend"
             fi
             echo "- async capability probes: $capability_probes (no-go)"
             echo "- ecosystem probes: $ecosystem_probes ($ecosystem_checks explicit checks per backend)"

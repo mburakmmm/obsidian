@@ -11,8 +11,4 @@ noxc_bin="${NOXC:-noxc}"
 release_ref="$1"
 
 cd "$project_root"
-exec "$noxc_bin" publish github.com/mburakmmm/obsidian \
-  --ref "$release_ref" \
-  --description "Structured, secure logging and observability foundations for the NOX ecosystem" \
-  --tags logging,observability,structured-logging,security \
-  --source nox
+exec "$noxc_bin" publish --ref "$release_ref"

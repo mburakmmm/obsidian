@@ -15,7 +15,7 @@ Do not copy a noxpkg token or generated credentials into the repository, workflo
 
 1. Complete the applicable phase gate in `todo.md`.
 2. Set the same exact version in `nox.json` and `version.nox`; the gate checks both.
-3. Keep `nox.json`'s `source` declaration at `nox`; publishing scans the production tree and must fail if native source is introduced without an explicit design change.
+3. Check the metadata in `nox.json` with NOX 2.9.0 `noxc publish --dry-run --json`. Keep the repository, description, tags, MIT license and `source: nox` declaration aligned. The manifest's `publish.ref` resolves to `v{version}`. A clean CI environment checks the preview metadata even when the preview reports that registry login is required.
 4. Move relevant entries from `Unreleased` into `## [X.Y.Z] - YYYY-MM-DD` in `CHANGELOG.md`.
 5. Run `scripts/run-package-suite.sh` for LLVM and QBE, `scripts/run-async-capability-audit.sh`, the negative fixtures and the package import probe.
 6. Commit the release preparation and wait for required CI checks.
@@ -33,7 +33,7 @@ The `Release` workflow:
 1. Reuses the complete CI matrix at the tagged commit.
 2. Verifies tag, manifest, changelog, license and clean checkout alignment.
 3. Creates a draft GitHub Release.
-4. Attaches a CycloneDX 1.5 package SBOM from checksum-verified NOX 2.2.126. The generator verifies identical compiler output across two invocations and adds the validated manifest version when the compiler omits it.
+4. Attaches a CycloneDX 1.5 package SBOM from checksum-verified NOX 2.9.0. The generator verifies identical compiler output across two invocations and adds the validated manifest version when the compiler omits it.
 5. Publishes stable tags as latest releases and hyphenated tags as prereleases.
 
 After the exact tag passes the matrix, submit it from the trusted local operator session:

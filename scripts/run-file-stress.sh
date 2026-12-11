@@ -59,6 +59,7 @@ case "$compiler_version" in
   "noxc 2.2.70") compiler_source=4dc061f8c8443f8575092c2652d1109b6f4697e9 ;;
   "noxc 2.2.107") compiler_source=37e80cf9f0e273da4f612da0bb1f1c01c9473c6f ;;
   "noxc 2.2.126") compiler_source=2dae3dc90efb98608c61061fe3f5c51f66638176 ;;
+  "noxc 2.9.0") compiler_source=cb2ce843d2161ad12b8f2fc0193de20fbdeaebca ;;
   *) compiler_source=unknown ;;
 esac
 source_commit="$(git -C "$project_root" rev-parse HEAD)"

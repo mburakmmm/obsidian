@@ -583,6 +583,17 @@ Her adaptör için bağımsız modül, minimal örnek, integration test, consume
 - [x] NOX 2.2.126 LLVM/QBE ile `bash scripts/run-ecosystem-suite.sh <llvm|qbe>`, format, terminal, SBOM, benchmark ve tam dosya stres kontrolleri geçti. Temiz `95cb9f0` checkout’unda her backend’de 120.000 append ve 120.000 rotation kaydı işlendi.
 - [x] `95cb9f0` için [GitHub CI](https://github.com/mburakmmm/obsidian/actions/runs/46459829995) altı işi geçti. Linux x64, Linux ARM64 ve macOS ARM64 üzerinde NOX 2.1.0 ve 2.2.126 doğrulandı. Çift takma ad probu 2.2.126 hattının üç platformunda geçti. Faz 19 kapandı.
 
+## Phase 20 — NOX 2.9.0 ve manifest tabanlı yayın
+
+- [x] 2.2.133–2.9.0 değişikliklerini Obsidian’a etkilerine göre incele. [Uyumluluk denetimi](docs/compatibility.md#nox-290-audit)
+- [x] NOX 2.9.0 kaynak revizyonunu ve üç platformun arşiv özetlerini CI, SBOM ve performans araçlarına işle. 2.1.0 tüketici hattını koru.
+- [x] Registry metadata’sını `nox.json` içine taşı ve yüklemesiz yayın önizlemesiyle doğrula. Yayın komutunda kesin sürüm ref’ini kullan.
+- [x] Yerel yol bağımlılığını, worker Event sinyalleşmesini, task timeout ve `trace` metot düzeltmesini macOS ARM64 LLVM ve QBE’de doğrula.
+- [x] Her backend’de 23 paket testi, örnekler, import/lock ve dosya yazma hata probunu doğrula. Async ve stderr engellerini [NOX limitasyon raporuna](nox_limitations.md#güncel-durum--nox-290) işle.
+- [x] Temiz tüketicide registry `v1.2.0` sürümünü, paket metadata’sını ve sabit commit çözümlemesini doğrula. Adaptör testlerini LLVM ve QBE’de çalıştır.
+- [ ] Linux x64, Linux ARM64 ve macOS ARM64 üzerindeki altı CI işinin sonucunu kaydet.
+- [ ] Async dispatcher’ı ancak [ADR-0011 kabul koşulları](docs/decisions/0011-async-dispatch-no-go.md#upstream-acceptance-criteria) karşılanınca yeniden değerlendir.
+
 ## 18. Her görev için zorunlu çalışma şablonu
 
 Yeni bir implementasyon görevine başlamadan önce aşağıdaki blok issue/PR/çalışma notuna kopyalanır:

@@ -1,0 +1,51 @@
+import nox.atomic
+import nox.tasks
+import nox.test
+import nox.thread
+from nox.atomic import Event
+from nox.tasks import TaskTimeoutError
+
+class TraceProbe:
+    def trace(self) -> int:
+        return 7
+
+async def observe_event(handle: int) -> bool:
+    event: Event = nox.atomic.from_event_handle(handle)
+    if not event.wait_generation(0, 2000):
+        return False
+    event.set()
+    return True
+
+async def wait_for_record(queue: Channel[int], entered: Channel[int]) -> int:
+    await entered.send(1)
+    return await queue.recv()
+
+async def probe() -> None:
+    event: Event = nox.atomic.new_event()
+    nox.test.assert_true(not event.wait(5), "unset event times out")
+    worker: ThreadHandle[bool] = nox.thread.start(observe_event, event.handle)
+    event.pulse()
+    signaled: bool = event.wait(3000)
+    observed: bool = await worker.join()
+    nox.test.assert_true(signaled and observed, "worker sees generation and signals owner")
+    nox.test.assert_eq_int(event.generation(), 2, "pulse and set advance generation")
+    event.clear()
+    nox.test.assert_true(not event.is_set(), "clear resets flag")
+    event.free()
+
+    queue: Channel[int] = Channel[int](1)
+    entered: Channel[int] = Channel[int](1)
+    receiver: Task[int] = spawn wait_for_record(queue, entered)
+    await entered.recv()
+    timed_out: bool = False
+    try:
+        await nox.tasks.with_timeout(receiver, 20)
+    except TaskTimeoutError:
+        timed_out = True
+    nox.test.assert_true(timed_out, "waiting task times out")
+    await queue.send(7)
+    nox.test.assert_eq_int(await queue.recv(), 7, "task channel remains usable")
+    trace_probe: TraceProbe = TraceProbe()
+    nox.test.assert_eq_int(trace_probe.trace(), 7, "trace method compiles and runs")
+
+await probe()

@@ -1,6 +1,23 @@
 # NOX limitasyon raporu
 
-**Tarih** 1 Aralık 2026 · **Kapsam** Obsidian’ı etkileyen public NOX API’leri ve derleyici davranışları
+**Tarih** 11 Aralık 2026 · **Kapsam** Obsidian’ı etkileyen public NOX API’leri ve derleyici davranışları
+
+## Güncel durum — NOX 2.9.0
+
+Denetim kurulu macOS ARM64 derleyicisiyle LLVM ve QBE üzerinde yapıldı. `v2.9.0` kaynak revizyonu `cb2ce843d2161ad12b8f2fc0193de20fbdeaebca`. [Resmî yayın](https://github.com/mburakmmm/nox-lang/releases/tag/v2.9.0) · [Sürüm aralığı ve entegrasyonlar](docs/compatibility.md#nox-290-audit)
+
+| Durum | 2.9.0 kanıtı | Obsidian’daki karar |
+|---|---|---|
+| Çözüldü · `trace` metot adı | 2.8.1 çakışmayı giderdi. `TraceProbe.trace()` iki backend’de derlendi ve `7` döndürdü. | 2.1.0 ile uyumlu `trace_event` ve `log(TRACE, …)` API’leri kullanılıyor. |
+| Çözüldü · task zaman aşımı | `nox.tasks.with_timeout` iki backend’de `TaskTimeoutError` verdi ve kanal sonraki değeri taşıdı. | Task düzeyinde destek var. Worker tamamlanma süresi ayrı bir sözleşme gerektiriyor. |
+| Yeni · worker sinyalleşmesi | Düz ve nesil tabanlı `Event` beklemeleri, zaman aşımı ve worker’dan sahibine sinyal iki backend’de geçti. | Handle sahibi kaynakları worker `join()` sonrasında bırakıyor. |
+| Açık · thread kuyruğu ve kapanış | `try_send`, `try_recv` ve `close` için `UndefinedMethod`. Süre alan `join` için `ArgumentCountMismatch`. Bekleyen thread receive iptalinde sonuç iki backend’de de `0`. | Async dispatcher kapalı. Taşma muhasebesi, kanalın kapanırken boşalması ve süreli worker tamamlanması hâlâ doğrulanamıyor. |
+| Açık · stderr | `nox.terminal.write_raw("probe", 2)` iki backend’de `ArgumentCountMismatch` verdi. Public imza yalnızca stdout’a yazıyor. | Terminal sink stdout ile sınırlı. |
+| Açık · dosya güvenliği ve kalıcılık | 2.9.0 public API incelemesinde köke bağlı no-follow append, fsync, akışlı dizin gezintisi veya süreçler arası rotasyon sözleşmesi bulunmadı. `truncate` mevcut dosyayı küçültüyor. | Dosya sink’i güvenilir dizin ve tek süreç sahipliği gerektiriyor. `flush()` kalıcı depolama garantisi vermiyor. |
+
+Pozitif davranışları [2.9 probu](tests/capability/nox29_event_timeout.nox), thread tanılarını `bash scripts/run-async-capability-audit.sh` tekrar üretir. Aşağıdaki tarihsel bölümdeki minimal `close`, `try_recv` ve stderr çağrıları da 2.9.0’da çalıştırıldı. [Thread API](https://github.com/mburakmmm/nox-lang/blob/v2.9.0/docs/stdlib/thread.md) · [Terminal API](https://github.com/mburakmmm/nox-lang/blob/v2.9.0/docs/stdlib/terminal.md) · [Dosya API](https://github.com/mburakmmm/nox-lang/blob/v2.9.0/docs/stdlib/fs.md)
+
+## Tarihsel denetim — 1 Aralık 2026
 
 Resmî macOS ARM64 arşiviyle **NOX 2.2.132** (`d7b3ae3eb42fa90a86fae17e6274fe6c8eb07137`) LLVM ve QBE’de sınandı. Arşiv SHA-256 özeti `a19ec2e0a08bf802d05e1a28e94e7e8b74f3b1a2d6cd99b148c57b98eeee784f`. **2.2.133** kaynak etiketi de incelendi. Denetim sırasında bu etiketin yayını taslaktı ve aşağıda kullanılan thread, terminal ve dosya API’lerinin kaynakları 2.2.126’dan beri değişmemişti. Obsidian’ın üç platformlu CI kanıtı 2.2.126’ya aittir. [NOX 2.2.132 yayını](https://github.com/mburakmmm/nox-lang/releases/tag/v2.2.132) · [Kaynak karşılaştırması](https://github.com/mburakmmm/nox-lang/compare/v2.2.126...v2.2.133) · [Obsidian CI](https://github.com/mburakmmm/obsidian/actions/runs/46459829995)
 
@@ -54,7 +71,7 @@ Stderr tanısını tekrar üretmek için `import nox.terminal` ve `nox.terminal.
 
 ## 3. Dil kısıtı ve kapanan eski bulgular
 
-**`trace` sınıf metodu adı ayrılmış.** 2.1.0’da LLVM sembol yeniden tanımı oluşuyordu. 2.2.132’de aşağıdaki sınıf iki backend’de tip denetiminde `DuplicateDefinition` ile reddediliyor. Obsidian TRACE seviyesi için `trace_event` ve `log(TRACE, …)` sunuyor. [Obsidian API kararı](docs/decisions/0019-stable-api-promotion.md)
+**`trace` sınıf metodu çakışması (2.8.1’de düzeltildi).** 2.1.0’da LLVM sembol yeniden tanımı oluşuyordu. 2.2.132’de aşağıdaki sınıf iki backend’de tip denetiminde `DuplicateDefinition` ile reddediliyordu. Obsidian TRACE seviyesi için `trace_event` ve `log(TRACE, …)` sunuyor. [Obsidian API kararı](docs/decisions/0019-stable-api-promotion.md)
 
 ```nox
 class Probe:

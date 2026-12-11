@@ -1,6 +1,24 @@
 # NOX compatibility baseline
 
-NOX 2.2.126 is pinned for development and release tooling. Core consumer CI also runs on 2.1.0. The documented synchronous API and JSON schema use their v1 contracts.
+NOX 2.9.0 is pinned for development and release tooling. Core consumer CI also runs on 2.1.0. The documented synchronous API and JSON schema use their v1 contracts.
+
+## NOX 2.9.0 audit
+
+The release resolves to `cb2ce843d2161ad12b8f2fc0193de20fbdeaebca`. CI and release tooling pin the macOS ARM64, Linux x64 and Linux ARM64 archives by SHA-256. The installed Mac compiler matched the official macOS ARM64 archive executable byte for byte. [NOX 2.9.0 release](https://github.com/mburakmmm/nox-lang/releases/tag/v2.9.0) · [Full changes since 2.2.132](https://github.com/mburakmmm/nox-lang/compare/v2.2.132...v2.9.0)
+
+| Upstream releases | Change and impact on Obsidian |
+|---|---|
+| 2.2.133–2.2.216 | Hosted toolchain work includes Zig-free native QBE builds with clang and the self-hosted release driver. CI uses checksum-pinned official distributions. Obsidian continues to use public NOX APIs. |
+| 2.3.x | The hosted runtime increases fiber stack capacity and hardens concurrent parent-directory creation. Obsidian retains its existing input bounds and single-process rotation ownership. |
+| 2.4–2.7 | Self-hosted compiler/tooling and package-loader work. The package suite and dependency-alias probe guard existing consumer behavior. |
+| 2.8.0 | Package publishing reads repository, description, tags, license and revision template from `nox.json`. The registry metadata gate checks credential-free `publish --dry-run --json` output. |
+| 2.8.1 | Public method names such as `trace` and `release` no longer collide. Direct async awaits, optional narrowing, project self-imports and Windows paths also received fixes. The capability probe exercises `trace` and the existing TRACE API remains compatible with 2.1.0. |
+| 2.8.2–2.8.5 | Local path dependencies support checkout-based consumer tests. `nox.tasks.with_timeout` provides typed task timeout. Generic worker handles are accepted in signatures. `nox.fs.truncate` shrinks files but offers no confinement or durability guarantee. Process and Windows build changes are outside the tested logging surface. |
+| 2.9.0 | `nox.atomic.Event` provides shared wakeups, flags and generation waits. The capability probe shares an event handle across workers and frees it after join. Obsidian leaves worker-pool sizing to the application. HTTP, WASM and raw terminal input changes do not enter the logging dependency surface. |
+
+On macOS ARM64, the candidate passed 23 behavioral test files per backend, examples, optional ecosystem adapters and both dependency alias and local-path imports on LLVM and QBE. The local path resolves directly to the checkout and creates no lockfile for that dependency. The Event, typed timeout and method-name probe adds seven assertion sites per backend. Manifest metadata and deterministic SBOM generation also passed. A clean consumer installed the published Obsidian `v1.2.0` at `7d88b16775ecacfae93e73d8cdf408203776f88e` and passed the stable API and schema checks on both backends.
+
+The capability audit still rejects atomic non-blocking thread sends and timed joins. `ThreadChannel.close()`, `try_recv()` and an explicit stderr target for `write_raw` also fail type checking. An interrupted thread receiver still returned scalar zero on both backends. The audit did not re-observe overlap in its standalone overlap fixture, while independent owned-worker dispatch passed on both backends. See the [current limitations](../nox_limitations.md) and [async ADR](decisions/0011-async-dispatch-no-go.md).
 
 ## NOX 2.2.126 audit
 

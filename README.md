@@ -7,7 +7,7 @@ Structured, secure logging foundations for the NOX ecosystem.
 [![CI](https://github.com/mburakmmm/obsidian/actions/workflows/ci.yml/badge.svg)](https://github.com/mburakmmm/obsidian/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/mburakmmm/obsidian?sort=semver)](https://github.com/mburakmmm/obsidian/releases/latest)
 ![Status](https://img.shields.io/badge/status-stable-2ea44f)
-![NOX](https://img.shields.io/badge/NOX-2.2.126-6f42c1)
+![NOX](https://img.shields.io/badge/NOX-2.9.0-6f42c1)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 </div>
@@ -55,9 +55,9 @@ Stderr is unavailable in the pinned NOX public API and remains explicitly disabl
 
 | Component | Baseline |
 |---|---|
-| Development and release compiler | `noxc 2.2.126` |
+| Development and release compiler | `noxc 2.9.0` |
 | NOX source | `2dae3dc90efb98608c61061fe3f5c51f66638176` |
-| Core consumer CI | `noxc 2.1.0` and `noxc 2.2.126` |
+| Core consumer CI | `noxc 2.1.0` and `noxc 2.9.0` |
 | Verified locally | macOS arm64, LLVM and QBE |
 | Verified in CI | macOS arm64, Linux x64/arm64; LLVM and QBE |
 

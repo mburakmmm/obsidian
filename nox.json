@@ -2,6 +2,11 @@
   "name": "obsidian",
   "version": "1.2.0",
   "entry": "examples/hello.nox",
+  "repository": "github.com/mburakmmm/obsidian",
+  "description": "Structured, secure logging and observability foundations for the NOX ecosystem",
+  "tags": ["logging", "observability", "structured-logging", "security"],
+  "license": "MIT",
   "source": "nox",
+  "publish": {"ref": "v{version}"},
   "requires": []
 }
