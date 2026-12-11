@@ -4,6 +4,10 @@ All notable changes are recorded here. Versions follow Semantic Versioning, incl
 
 ## [Unreleased]
 
+### Added
+
+- Add the opt-in `obsidian.sinks.stderr.StderrSink` for text and JSONL on NOX 2.9.0, with sanitized write failures.
+
 ### Verification and tooling
 
 - Pin NOX 2.9.0 in CI, release SBOM generation and benchmark tooling. Keep the NOX 2.1.0 consumer lane.

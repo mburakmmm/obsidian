@@ -50,6 +50,17 @@ if [[ "${OBSIDIAN_NOX22_PROBES:-0}" == 1 ]]; then
   NOX_HOME="$probe_nox_home" "$noxc_bin" build --backend "$backend" -o "$probe_root/terminal-failure" tests/capability/nox22_terminal_write_failure.nox
   "$probe_root/terminal-failure" >&-
   printf 'NOX 2.2 probes: backend=%s context-lint=pass path-policy=pass clock=pass list-growth=pass terminal-capture=pass terminal-error=pass\n' "$backend"
+  if [[ "${OBSIDIAN_NOX29_PROBES:-0}" == 1 ]]; then
+    stdout_output="$(NOX_HOME="$probe_nox_home" "$noxc_bin" run --backend "$backend" tests/capability/nox29_stderr_sink.nox 2>"$probe_root/stderr.log")"
+    printf '%s\n' '2023-11-14T22:13:20.123Z INFO service.stderr token="***" hello' \
+      '{"timestamp":"2023-11-14T22:13:20.123Z","timestamp_ms":1700000000123,"level":"INFO","logger":"service.stderr","message":"hello","fields":{"token":"***"},"context":{},"schema_version":"obsidian.log.v1"}' \
+      >"$probe_root/expected.stderr"
+    test "$stdout_output" = 'stdout marker'
+    cmp -s "$probe_root/stderr.log" "$probe_root/expected.stderr"
+    NOX_HOME="$probe_nox_home" "$noxc_bin" build --backend "$backend" -o "$probe_root/stderr-failure" tests/capability/nox29_stderr_write_failure.nox
+    "$probe_root/stderr-failure" 2>&-
+    printf 'NOX 2.9 stderr: backend=%s capture=pass redaction=pass write-error=pass\n' "$backend"
+  fi
   exit 0
 fi
 

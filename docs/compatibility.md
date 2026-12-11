@@ -8,7 +8,7 @@ The release resolves to `cb2ce843d2161ad12b8f2fc0193de20fbdeaebca`. CI and relea
 
 | Upstream releases | Change and impact on Obsidian |
 |---|---|
-| 2.2.133–2.2.216 | Hosted toolchain work includes Zig-free native QBE builds with clang and the self-hosted release driver. CI uses checksum-pinned official distributions. Obsidian continues to use public NOX APIs. |
+| 2.2.133–2.2.216 | NOX 2.2.185 documents unbuffered `nox.os.write_stderr` with `OsError`. Obsidian's optional `StderrSink` uses it on the tested 2.9.0 toolchain. Hosted toolchain work includes Zig-free native QBE builds with clang and the self-hosted release driver. |
 | 2.3.x | The hosted runtime increases fiber stack capacity and hardens concurrent parent-directory creation. Obsidian retains its existing input bounds and single-process rotation ownership. |
 | 2.4–2.7 | Self-hosted compiler/tooling and package-loader work. The package suite and dependency-alias probe guard existing consumer behavior. |
 | 2.8.0 | Package publishing reads repository, description, tags, license and revision template from `nox.json`. The registry metadata gate checks credential-free `publish --dry-run --json` output. |
@@ -18,7 +18,9 @@ The release resolves to `cb2ce843d2161ad12b8f2fc0193de20fbdeaebca`. CI and relea
 
 On macOS ARM64, the candidate passed 23 behavioral test files per backend, examples, optional ecosystem adapters and both dependency alias and local-path imports on LLVM and QBE. The local path resolves directly to the checkout and creates no lockfile for that dependency. The Event, typed timeout and method-name probe adds seven assertion sites per backend. Manifest metadata and deterministic SBOM generation also passed. A clean consumer installed the published Obsidian `v1.2.0` at `7d88b16775ecacfae93e73d8cdf408203776f88e` and passed the stable API and schema checks on both backends.
 
-The capability audit still rejects atomic non-blocking thread sends and timed joins. `ThreadChannel.close()`, `try_recv()` and an explicit stderr target for `write_raw` also fail type checking. An interrupted thread receiver still returned scalar zero on both backends. The audit did not re-observe overlap in its standalone overlap fixture, while independent owned-worker dispatch passed on both backends. See the [current limitations](../nox_limitations.md) and [async ADR](decisions/0011-async-dispatch-no-go.md).
+The stderr sink passed exact stdout/stderr capture, text and JSONL redaction, lifecycle and closed-descriptor probes on macOS ARM64 LLVM and QBE. Its minimum tested toolchain is 2.9.0. The same stdout terminal contract still passed on the archived NOX 2.2.70 compiler on both backends. The 2.9 terminal API also documents `is_tty(fd)`. Output remains uncolored.
+
+The capability audit still rejects atomic non-blocking thread sends, timed joins, `ThreadChannel.close()` and `try_recv()`. An interrupted thread receiver still returned scalar zero on both backends. The audit did not re-observe overlap in its standalone overlap fixture, while independent owned-worker dispatch passed on both backends. See the [current limitations](../nox_limitations.md) and [async ADR](decisions/0011-async-dispatch-no-go.md).
 
 ## NOX 2.2.126 audit
 

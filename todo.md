@@ -589,9 +589,13 @@ Her adaptör için bağımsız modül, minimal örnek, integration test, consume
 - [x] NOX 2.9.0 kaynak revizyonunu ve üç platformun arşiv özetlerini CI, SBOM ve performans araçlarına işle. 2.1.0 tüketici hattını koru.
 - [x] Registry metadata’sını `nox.json` içine taşı ve yüklemesiz yayın önizlemesiyle doğrula. Yayın komutunda kesin sürüm ref’ini kullan.
 - [x] Yerel yol bağımlılığını, worker Event sinyalleşmesini, task timeout ve `trace` metot düzeltmesini macOS ARM64 LLVM ve QBE’de doğrula.
-- [x] Her backend’de 23 paket testi, örnekler, import/lock ve dosya yazma hata probunu doğrula. Async ve stderr engellerini [NOX limitasyon raporuna](nox_limitations.md#güncel-durum--nox-290) işle.
+- [x] Her backend’de 23 paket testi, örnekler, import/lock ve dosya yazma hata probunu doğrula. Async engellerini [NOX limitasyon raporuna](nox_limitations.md#güncel-durum--nox-290) işle.
+- [x] `nox.os.write_stderr` ile isteğe bağlı `StderrSink` ekle. İki backend’de text/JSONL çıktı ayrımını, maskelemeyi, yaşam döngüsünü ve kapalı stderr hatasını doğrula.
 - [x] Temiz tüketicide registry `v1.2.0` sürümünü, paket metadata’sını ve sabit commit çözümlemesini doğrula. Adaptör testlerini LLVM ve QBE’de çalıştır.
-- [ ] Linux x64, Linux ARM64 ve macOS ARM64 üzerindeki altı CI işinin sonucunu kaydet.
+- [x] Temiz `f0acc39` checkout’unda, iki backend’in her birinde 120.000 append ve 120.000 rotation olayıyla tam dosya stresini çalıştır.
+- [x] NOX 2.9.0 araç zinciri entegrasyonunda Linux x64, Linux ARM64 ve macOS ARM64 üzerindeki altı CI işi geçti. [CI 48777262813](https://github.com/mburakmmm/obsidian/actions/runs/48777262813)
+- [x] 2.2.70 arşivini doğrulayıp mevcut stdout sink’inin LLVM ve QBE problarını yeniden çalıştır.
+- [ ] Stderr entegrasyon commit’i için aynı CI matrisini doğrula.
 - [ ] Async dispatcher’ı ancak [ADR-0011 kabul koşulları](docs/decisions/0011-async-dispatch-no-go.md#upstream-acceptance-criteria) karşılanınca yeniden değerlendir.
 
 ## 18. Her görev için zorunlu çalışma şablonu

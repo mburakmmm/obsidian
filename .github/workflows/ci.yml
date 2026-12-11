@@ -134,9 +134,12 @@ jobs:
       - name: Check shared-spawn lint, paths, clock, list growth and terminal sink
         if: matrix.version == 'v2.9.0'
         shell: bash
+        env:
+          OBSIDIAN_NOX22_PROBES: '1'
+          OBSIDIAN_NOX29_PROBES: '1'
         run: |
-          OBSIDIAN_NOX22_PROBES=1 bash scripts/run-package-suite.sh llvm
-          OBSIDIAN_NOX22_PROBES=1 bash scripts/run-package-suite.sh qbe
+          bash scripts/run-package-suite.sh llvm
+          bash scripts/run-package-suite.sh qbe
 
       - name: Verify deterministic package SBOM
         if: matrix.version == 'v2.9.0'
@@ -215,6 +218,7 @@ jobs:
             else
               echo "- owned-worker dispatch probe: LLVM/QBE pass"
               echo "- NOX 2.9 Event/timeout/trace probe: 7 assertion sites per backend"
+              echo "- stderr sink: text/JSONL capture, redaction, lifecycle and closed-descriptor check"
             fi
             echo "- async capability probes: $capability_probes (no-go)"
             echo "- ecosystem probes: $ecosystem_probes ($ecosystem_checks explicit checks per backend)"

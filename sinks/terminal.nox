@@ -29,12 +29,15 @@ class TerminalSink:
             raise SinkError("terminal sink is closed")
         try:
             encoded: str = obsidian.sink_format.encode_record(entry, self._format_kind)
-            nox.terminal.write_raw(encoded)
+            self._write_encoded(encoded)
         except ValueError:
             raise SinkError("terminal sink formatting failed")
         except TerminalError:
             raise SinkError("terminal sink write failed")
         self._writes = saturating_increment(self._writes)
+
+    def _write_encoded(self, encoded: str) -> None:
+        nox.terminal.write_raw(encoded)
 
     def flush(self) -> None:
         if self._closed:

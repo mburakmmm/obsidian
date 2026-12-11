@@ -1,0 +1,14 @@
+import nox.os
+from nox.os import OsError
+from obsidian.sink_error import SinkError
+from obsidian.sinks.terminal import TerminalSink
+
+class StderrSink(TerminalSink):
+    def __init__(self, name: str, format_kind: int) -> None:
+        super().__init__(name, format_kind)
+
+    def _write_encoded(self, encoded: str) -> None:
+        try:
+            nox.os.write_stderr(encoded)
+        except OsError:
+            raise SinkError("terminal sink write failed")

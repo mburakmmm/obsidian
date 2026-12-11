@@ -87,6 +87,15 @@ from obsidian.sinks.terminal import TerminalSink
 logger.add_sink(TerminalSink("stdout", FORMAT_TEXT))
 ```
 
+On the tested NOX 2.9.0 toolchain, use the optional `StderrSink` for unbuffered standard error. It accepts `FORMAT_TEXT` and `FORMAT_JSON` and shares the terminal sink lifecycle. The logger sanitizes records before dispatch. A stream write failure raises a fixed `SinkError` and leaves the sink's successful write count unchanged.
+
+```nox
+from obsidian.sink_format import FORMAT_TEXT
+from obsidian.sinks.stderr import StderrSink
+
+logger.add_sink(StderrSink("diagnostics", FORMAT_TEXT))
+```
+
 `RedactionPolicy(additional_keys)` extends the fixed case-insensitive denylist with copied, validated application keys. `DefaultRedactor` masks scalar fields/context plus assignments, HTTP credential headers, bearer tokens, URL userinfo and sensitive query parameters. Nested values are deliberately unsupported. Rotation uses the same formatter/redaction boundary; future exception and async records must enter it as well. See `docs/security.md` and ADR-0008 for limitations.
 
 ## Stable-candidate context and configuration
@@ -121,7 +130,7 @@ These modules are not imported by core and require the corresponding consumer de
 
 ## Stable-candidate synchronous I/O sinks
 
-`ConsoleSink(name, target, format_kind)` requires an explicit target and formatter. `CONSOLE_STDOUT` supports text or JSON output. `CONSOLE_STDERR` raises a sanitized `SinkError` because the pinned NOX API has no stderr write primitive. Console `flush()` is a logical no-op, not a process stdio flush.
+`ConsoleSink(name, target, format_kind)` requires an explicit target and formatter. `CONSOLE_STDOUT` supports text or JSON output. In this compatibility API `CONSOLE_STDERR` raises a sanitized `SinkError`. Select the optional `StderrSink` for standard error. Console `flush()` is a logical no-op.
 
 `FileSink(name, allowed_root, relative_path, format_kind, create_parent)` owns one append-only `FileWriter`. It validates portable relative paths, rejects recognized credential-key filename components, canonicalizes existing/created parents under the allowed root, rejects tested traversal/symlink escapes, writes one encoded record per unbuffered call and closes idempotently. File `flush()` is a logical no-op and does not imply `fsync` durability.
 
